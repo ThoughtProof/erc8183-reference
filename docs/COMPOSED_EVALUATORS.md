@@ -2,7 +2,7 @@
 
 _Co-authored by: ThoughtProof, AHM (pablocactus)_
 _For: ERC-8183 reference implementation_
-_Status: Draft — ThoughtProof sections complete, AHM sections pending_
+_Status: Draft — all sections contributed; under review_
 
 ---
 
@@ -42,14 +42,32 @@ Agent Loop
 
 ### 2.2 AHM: Behavioral Diagnostics
 
-<!-- TODO (pablocactus): AHS scoring methodology
-   - AHS Score 0–100, grade bands (A–F), confidence bands
-   - Dimensions: solvency, behavioral consistency, operational stability, output quality
-   - Data sources and cadence
-   - "limited evidence ≠ adverse evidence" boundary definition
--->
+```
+Agent Wallet
+  │
+  ├── D1: Wallet Hygiene (weight 0.30 in 2D / 0.25 in 3D)
+  │     Structural signals from on-chain transaction history
+  │     "Is this wallet behaviourally well-formed?"
+  │
+  ├── D2: Behavioural Patterns (weight 0.70 in 2D / 0.45 in 3D)
+  │     Variance and pattern signals from token-transfer activity
+  │     "Does this wallet act consistently?"
+  │
+  ├── D3: Infrastructure Health (weight 0.30 in 3D, opt-in)
+  │     Synchronous HTTP probe of agent service endpoint
+  │     "Is the agent's operational surface reachable and well-formed?"
+  │
+  └── AHM Verify (separate product — post-transaction)
+        6-role Claude-only adjudication pipeline
+        "Did the agent deliver what it was paid to do?"
+        → Standalone post-tx surface; does NOT compose into AHS
+```
 
-_Section pending AHM contribution._
+**Composite Agent Health Score (AHS):** 0–100, grade-banded A–F, with confidence enum (HIGH / MEDIUM / LOW / INSUFFICIENT). 2D mode (D1+D2) runs when no agent service endpoint is registered; 3D mode adds D3 when it is. EMA temporal smoothing (α=0.6) across the agent's scan history produces the final score.
+
+**Confidence is computed independently of score.** Agents with sparse observation history receive INSUFFICIENT-confidence attestations alongside their composite score, rather than having sparseness penalise the score itself. This encodes the methodological principle that *limited evidence does not equal adverse evidence* — a sparse-history agent is unknown, not adverse, and downstream consumers handle the distinction under their own thresholds.
+
+**For ERC-8183 settlement:** AHS is the upstream behavioural signal — the answer to "is this agent trustworthy to settle with?" before the binary verdict. AHM Verify is a separate post-transaction product that evaluates output correctness and does not feed into AHS; it operates as a distinct evaluator surface at a different lifecycle point.
 
 ---
 
@@ -120,10 +138,46 @@ The inverse also holds: PoT ALLOW does not override an AHM Grade D-F at HIGH con
 
 **Design principle:** Fail closed on verification failures. Degrade gracefully (with audit flag) only when the absent signal would not have changed the outcome anyway (PoT already ALLOW, AHM merely absent rather than adverse).
 
-<!-- TODO (pablocactus): IRiskHook sketch from AHS side
-   - How AHS feeds into ERC-8210's IRiskHook interface
-   - Collateral recommendation based on AHS grade
--->
+### AHM AHS as hybrid off-chain scoring input (ERC-8210 evidence payload integration)
+
+ERC-8210 (Agent Assurance Protocol) v1 carries composition concepts — upstream references, slash record references, off-chain scoring — through the existing `bytes calldata evidence` parameter on `fileClaim()`, rather than through interface extensions. AAP v2's forthcoming IRiskHook surface (referenced separately in the AAP roadmap) is a distinct extension point. AHM's AHS integrates at the v1 evidence-payload layer, contributing the "dimensional scoring + shared reasoningCID" pattern demonstrated in [PR #1653](https://github.com/ethereum/ERCs/pull/1653) Scenario 3 (cmayorga, April 2026).
+
+**The integration shape:**
+
+```
+Agent commits assurance via commitToJob()
+  │
+  ▼
+Job runs under ERC-8183 lifecycle
+  │
+  ▼
+Failure occurs (rejection, expiry, settlement default)
+  │
+  ▼
+Claim filed via fileClaim(assuranceId, requestedAmount, evidence)
+  │
+  └── evidence payload contains:
+        - reasoningCID → AHS-grounded scoring artefact
+        - upstream references → multi-hop dependency context
+        - slash record references → if applicable
+```
+
+**What AHS contributes:**
+
+The `reasoningCID` points to an attestation that includes AHM's behavioural scoring (D-dimensional analysis, confidence enum, observation density) as part of the off-chain reasoning supporting the claim. The Beneficiary attaches this CID to `fileClaim()`; the AAP resolver reads it during claim adjudication. AHM produces the attestation; AHM does not adjudicate.
+
+**What this surface does NOT do:**
+
+- AHM does not gate `commitToJob()`. Collateral commitment remains within the agent's own decision (or the agent's funder's decision, if delegated funding extensions are used).
+- AHM does not extend the `IAAP` interface. The v1 spec explicitly chose evidence-payload composition over interface extension.
+- AHM does not adjudicate claims. Resolution is governed by AAP's claim lifecycle and its designated resolvers.
+- AHM's roadmap focus is the v1 evidence-payload layer; the AAP v2 IRiskHook extension is a distinct surface, with separate work in progress by other contributors (per JackyWang's April 8 2026 thread post).
+
+**Composition with §3's settlement rule:**
+
+The same evidence — the `reasoningCID` referencing AHM's AHS attestation — can also surface in the §3 composition decision at the ERC-8183 settlement layer. AHS contributes to both the settlement composition (is this agent trustworthy to settle with?) and the claim filing process (was this agent's failure attributable to behaviour AHS would have flagged?). This is the cross-layer composition pattern: the same AHS attestation lands on both surfaces under different consumer questions, without either surface needing to know about the other's composition logic.
+
+**Reference:** ERC-8210 (Agent Assurance Protocol), Ethereum Magicians forum thread, [PR #1653](https://github.com/ethereum/ERCs/pull/1653) (`ethereum/ERCs`), JackyWang attribution clarification April 8 2026.
 
 ---
 
@@ -196,10 +250,32 @@ Single-evaluator oscillation happens because one model's confidence boundary is 
 
 The 3.3% residual oscillation in composed evaluation comes from genuine boundary cases where the claim is ambiguous — not from model noise.
 
-<!-- TODO (pablocactus): AHM rescan-cadence stability data
-   - How AHS scores stabilize over repeated scans
-   - Confidence band progression as evidence accumulates
--->
+### AHM AHS stabilisation across rescan cycles
+
+AHM's scoring is not one-shot. Each agent is rescanned on a grade-calibrated cadence (A/B-grade subjects every 720 hours, C-grade every 336 hours, others every 168 hours), producing cumulative scoring history rather than point-in-time snapshots. AHS evolves as observation density accumulates, with EMA temporal smoothing (α=0.6) preserving signal continuity while allowing genuine behavioural shifts to surface.
+
+#### Confidence band progression
+
+Confidence is computed from observation density and dimensional consistency, independently of the score itself. The representative pattern below illustrates how confidence typically progresses as observation history accumulates; exact thresholds in production also depend on dimensional consistency, not observation count alone.
+
+| Scan count | Representative pattern (illustrative) |
+|---|---|
+| 1–2 | INSUFFICIENT |
+| 3–8 | LOW |
+| 9–50 | MEDIUM to HIGH (mid-density regime) |
+| 50+ | HIGH (high-density regime, original calibration) |
+
+The mid-density regime (roughly 10–50 observations) sits between AHM's original high-volume calibration and the sparse cold-start regime. Threshold mapping in this regime is acknowledged as an open methodology question — current behaviour assigns HIGH confidence based on dimensional consistency once observation density passes the boundary, but the threshold itself was calibrated against the high-volume regime and has not been recalibrated for mid-density behaviour. This is the surviving methodology question carried into the ERC-8183 case-library record (Case 4, Job #4 worked example).
+
+#### Worked observation: Jeff CEO (ACP agent #2624)
+
+Over 49 days and 146 transactions, AHM produced 10 cumulative scans. The behavioural pattern was mid-range stable: AHS 57 / Grade D / HIGH confidence in 9 of the 10 scans, with one transient observation at AHS 64 / Grade C on 2026-04-15 driven by a D2 dimensional spike (51 → 62 from a token-transfer activity burst). The D2 spike subsided in the following cycle and the agent returned to its baseline grade. EMA smoothing kept the composite stable across the transient — the temporal-smoothing pathway absorbed the single-cycle deviation without producing a false grade shift.
+
+#### Stabilisation as composition value
+
+For composed settlement, AHM's stabilisation matters because the composition rule in §3 relies on confidence-aware grade interpretation. A Grade D-F at HIGH confidence triggers the AHM domain veto (strong evidence of adverse behaviour). A Grade D-F at LOW or INSUFFICIENT confidence does not — the composer treats it as approve-with-flag. This distinction is only meaningful if the confidence enum is itself trustworthy, which requires stabilisation patterns of the kind documented above.
+
+**Open question:** *Confidence calibration in the mid-density regime is the next methodology axis to address. AHM has not yet recalibrated the threshold mapping for n=10–50 observation density against modern observed-stability data, and the high-density calibration may be too aggressive in the mid-density regime. This is the surviving methodology question carried into the Case 4 case-library record and remains a live AHM workstream.*
 
 ---
 
@@ -234,27 +310,56 @@ This connects verification-at-execution with reputation-over-time — the compos
 
 ## 8. Worked Example
 
-<!-- TODO (joint): Worked example using Job #4 / Cycle 4 with both layers visible
-   - AHM scores the provider agent (AHS grade, confidence band, dimensions)
-   - ThoughtProof verifies the deliverable (PoT/RV verdict, rationale)
-   - Composition rule applied → binary settlement
-   - On-chain settlement with reasonHash
-   - Arweave evidence blocks linked
--->
+A full worked example of co-evaluator composition — Job #4 / Cycle 4, paired AHM × ThoughtProof attestations against ACP agent #2624 ("Jeff CEO"), with on-chain settlement, Arweave-anchored epistemic blocks, and the composition rule applied — is documented as Case 4 in the ERC-8183 Envelope-in-Action case library:
 
-_Section pending joint assembly after AHM sections are contributed._
+[envelope-in-action/cases/04-ahm-thoughtproof-cycle4.md](https://github.com/erc-8183-cases/envelope-in-action/blob/main/cases/04-ahm-thoughtproof-cycle4.md)
+
+Case 4 covers: each evaluator's inner narrative (§8.1 AHM, §8.2 ThoughtProof), the composition rule applied to the paired jobs, the consolidated on-chain settlement table, and the uncoordinated convergence observation between the two independent evaluators.
 
 ---
 
 ## 9. Trade-offs and When Single Evaluation Suffices
 
-<!-- TODO (pablocactus): When composed evaluation is overkill
-   - Low-value jobs where single-evaluator is sufficient
-   - Cost/latency overhead of dual evaluation
-   - When AHM alone or ThoughtProof alone is the right choice
--->
+Composed evaluation is not free. Two evaluator calls per settlement cost more in dollars and milliseconds than one. The question is when that cost is justified.
 
-_Section pending AHM contribution._
+### Cost and latency overhead
+
+For a single ERC-8183 settlement, dual evaluation adds:
+- One additional evaluator call: AHM Agent Health Score scoring is x402-gated on Base, with results delivered in 1–3 seconds
+- One additional verification path that can fail, requiring graceful degradation logic (handled in §3's failure mode matrix)
+
+For most production settlement contexts, the cost of running AHM scoring is proportionate to the value of avoiding bad-settlement risk. For very low-budget or very high-volume flows where per-call cost matters, AHM offers a price ladder of dimensional endpoints suited to different signal-resolution requirements.
+
+### When AHM alone is sufficient
+
+AHM alone is the right choice when the question is **wallet trust without reasoning quality concerns**. Examples:
+- Custody decisions: should this wallet be allowed to hold protocol-managed funds?
+- Routing decisions: which agent in a marketplace should receive a routed task?
+- Risk-band assignment: what collateral multiplier should attach to this counterparty?
+
+In these scenarios, the consumer cares about the agent's behavioural track record. Whether a specific output is reasoning-correct is either not yet relevant (custody, routing) or outside the consumer's evaluation surface.
+
+### When ThoughtProof alone is sufficient
+
+ThoughtProof alone is the right choice when the question is **output correctness without behavioural context concerns**. Examples:
+- One-shot verification jobs: an agent submits a single deliverable for binary verification, with no continuing relationship
+- High-stakes single decisions: the deliverable's correctness matters far more than the agent's history
+- Anonymous-source verification: the agent's identity or track record is not part of the trust model
+
+In these scenarios, AHM's behavioural diagnostics either add no signal (no history to score) or are explicitly out of scope (anonymous trust model).
+
+### When composition is the right call
+
+Composition is the right call when **both** failure modes are in scope: an agent passing a reputation check while producing flawed output, and an agent producing correct output despite an unreliable behavioural track record. This is the common case for:
+- Recurring agent commerce relationships under ERC-8183
+- High-value settlements where verification cost is negligible relative to budget
+- Compliance contexts requiring both behavioural attestation and output-correctness evidence
+
+### What composition is not
+
+Composition is not a confidence multiplier. Two evaluators returning ALLOW does not mean the answer is more correct than one — it means the answer survives both relevant failure modes. The composition rule in §3 does not average or weight verdicts; it enforces domain veto. The value is in scope coverage, not in agreement.
+
+Composition is also not redundancy. AHM and ThoughtProof answer different questions on different evidence surfaces. Removing either evaluator removes a scope, not a copy. The decision to compose is a decision about which failure modes are worth verifying — not a decision about how much verification is enough.
 
 ---
 
