@@ -1,0 +1,28 @@
+{
+  "columns": ["immediate", "window", "untilSettlement"],
+  "terminals": {
+    "A1": ["COMPLETE@90","COMPLETE@97","COMPLETE@97"],
+    "B1": ["COMPLETE@90","REFUND@101","REFUND@101"],
+    "B2": ["REJECT@90","REFUND@101","REFUND@101"],
+    "C1": ["REFUND@101","REFUND@101","REFUND@101"],
+    "D1": ["COMPLETE@90","COMPLETE@97","REFUND@101"],
+    "D2": ["COMPLETE@90","COMPLETE@97","REFUND@101"],
+    "D3": ["COMPLETE@90","COMPLETE@97","REFUND@101"],
+    "D4": ["COMPLETE@90","COMPLETE@97","COMPLETE@97"],
+    "E1": ["COMPLETE@90","COMPLETE@95","COMPLETE@95"],
+    "E2": ["REJECT@90","REJECT@97","REJECT@97"],
+    "E3": ["COMPLETE@90","COMPLETE@95","COMPLETE@95"],
+    "E4": ["COMPLETE@90","REFUND@101","REFUND@101"],
+    "E5": ["REJECT@90","REJECT@95","REJECT@95"],
+    "F1": ["COMPLETE@90","COMPLETE@95","REFUND@101"],
+    "F2": ["COMPLETE@90","COMPLETE@95","COMPLETE@95"],
+    "G1": ["REFUND@101","REFUND@101","REFUND@101"],
+    "G2": ["COMPLETE@90","REFUND@101","REFUND@101"]
+  },
+  "admitBackupWhenExpiredAtIs": {
+    "92":[false,false,false],
+    "93":[true,false,false],
+    "97":[true,false,false],
+    "98":[true,true,true]
+  }
+}

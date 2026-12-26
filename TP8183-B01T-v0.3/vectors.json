@@ -1,0 +1,25 @@
+{
+  "case_set": "TP8183-B01T v0.3",
+  "creation": {"primaryEndExclusive": 80, "reviewBudget": 10, "margin": 2, "expiredAt": 100},
+  "policies": {"immediate": 0, "window": 5, "untilSettlement": 5},
+  "traces": [
+    ["A1", "Last eligible primary conflict, latest first backup response", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[97,"SETTLE"]]],
+    ["B1", "Opposing backup verdicts, positive first", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[94,"NO"],[97,"SETTLE"]]],
+    ["B2", "Same statements and times, negative first", [[79,"PRIMARY_CONFLICT"],[90,"NO"],[94,"YES"],[97,"SETTLE"]]],
+    ["C1", "No backup response", [[79,"PRIMARY_CONFLICT"],[97,"SETTLE"]]],
+    ["D1", "Second verdict exactly at the end of the backup window", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[95,"NO"],[97,"SETTLE"]]],
+    ["D2", "Second verdict after window close, before settlement", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[96,"NO"],[97,"SETTLE"]]],
+    ["D3", "Same timestamp, conflict first", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[97,"NO"],[97,"SETTLE"]]],
+    ["D4", "Same timestamp, settlement first", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[97,"SETTLE"],[97,"NO"]]],
+    ["E1", "Identical retry one tick before close", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[94,"YES"],[95,"SETTLE"]]],
+    ["E2", "Single negative backup verdict", [[79,"PRIMARY_CONFLICT"],[90,"NO"],[97,"SETTLE"]]],
+    ["E3", "Attempt to settle before the window closes, then at close", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[94,"SETTLE"],[95,"SETTLE"]]],
+    ["E4", "No settlement transaction before job expiry", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[100,"SETTLE"]]],
+    ["E5", "Same negative verdict twice", [[79,"PRIMARY_CONFLICT"],[90,"NO"],[94,"NO"],[95,"SETTLE"]]],
+    ["F1", "First eligible tick, conflict before settlement", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[95,"NO"],[95,"SETTLE"]]],
+    ["F2", "First eligible tick, settlement before conflict", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[95,"SETTLE"],[95,"NO"]]],
+    ["G1", "First verdict after the response deadline", [[79,"PRIMARY_CONFLICT"],[91,"YES"],[97,"SETTLE"]]],
+    ["G2", "Third verdict after the backup was voided", [[79,"PRIMARY_CONFLICT"],[90,"YES"],[94,"NO"],[95,"YES"],[97,"SETTLE"]]]
+  ],
+  "tail": [[100,"EXPIRY_CHECK"],[101,"CLAIM"]]
+}
