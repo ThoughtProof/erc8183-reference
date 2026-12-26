@@ -1,0 +1,1897 @@
+{
+  "columns": [
+    "immediate",
+    "window",
+    "untilSettlement"
+  ],
+  "admission": {
+    "92": [
+      false,
+      false,
+      false
+    ],
+    "93": [
+      true,
+      false,
+      false
+    ],
+    "97": [
+      true,
+      false,
+      false
+    ],
+    "98": [
+      true,
+      true,
+      true
+    ]
+  },
+  "runs": {
+    "A1": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "B1": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            94,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "B2": {
+      "immediate": {
+        "terminal": "REJECT@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "REJECT"
+          ],
+          [
+            94,
+            "YES",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "PENDING"
+          ],
+          [
+            94,
+            "YES",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "PENDING"
+          ],
+          [
+            94,
+            "YES",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "C1": {
+      "immediate": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "NO_VERDICT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "NO_VERDICT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "NO_VERDICT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "D1": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            95,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            95,
+            "NO",
+            "LATE_EVIDENCE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            95,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "D2": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            96,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            96,
+            "NO",
+            "LATE_EVIDENCE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            96,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "D3": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            97,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            97,
+            "NO",
+            "LATE_EVIDENCE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            97,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "D4": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            97,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "COMPLETE@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            97,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            97,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "E1": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            94,
+            "YES",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            95,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "YES",
+            "RETRY"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "YES",
+            "RETRY"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "E2": {
+      "immediate": {
+        "terminal": "REJECT@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "REJECT"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REJECT@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "PENDING"
+          ],
+          [
+            97,
+            "SETTLE",
+            "REJECT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REJECT@97",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "PENDING"
+          ],
+          [
+            97,
+            "SETTLE",
+            "REJECT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "E3": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            94,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            95,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "SETTLE",
+            "WAIT"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "SETTLE",
+            "WAIT"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "E4": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            100,
+            "SETTLE",
+            "TIMEOUT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            100,
+            "SETTLE",
+            "TIMEOUT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "E5": {
+      "immediate": {
+        "terminal": "REJECT@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "REJECT"
+          ],
+          [
+            94,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            95,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REJECT@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "PENDING"
+          ],
+          [
+            94,
+            "NO",
+            "RETRY"
+          ],
+          [
+            95,
+            "SETTLE",
+            "REJECT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REJECT@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "NO",
+            "PENDING"
+          ],
+          [
+            94,
+            "NO",
+            "RETRY"
+          ],
+          [
+            95,
+            "SETTLE",
+            "REJECT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "F1": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            95,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            95,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            95,
+            "NO",
+            "LATE_EVIDENCE"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            95,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            95,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "F2": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            95,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            95,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            95,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "COMPLETE@95",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            95,
+            "SETTLE",
+            "COMPLETE"
+          ],
+          [
+            95,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      }
+    },
+    "G1": {
+      "immediate": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            91,
+            "YES",
+            "LATE_FIRST_IGNORED"
+          ],
+          [
+            97,
+            "SETTLE",
+            "NO_VERDICT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            91,
+            "YES",
+            "LATE_FIRST_IGNORED"
+          ],
+          [
+            97,
+            "SETTLE",
+            "NO_VERDICT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            91,
+            "YES",
+            "LATE_FIRST_IGNORED"
+          ],
+          [
+            97,
+            "SETTLE",
+            "NO_VERDICT"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "G2": {
+      "immediate": {
+        "terminal": "COMPLETE@90",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            94,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            95,
+            "YES",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            95,
+            "YES",
+            "VOID_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            90,
+            "YES",
+            "PENDING"
+          ],
+          [
+            94,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            95,
+            "YES",
+            "VOID_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    },
+    "G3": {
+      "immediate": {
+        "terminal": "COMPLETE@85",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            85,
+            "YES",
+            "COMPLETE"
+          ],
+          [
+            89,
+            "NO",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            90,
+            "YES",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "TERMINAL_NO_CHANGE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "TERMINAL_NO_CHANGE"
+          ]
+        ]
+      },
+      "window": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            85,
+            "YES",
+            "PENDING"
+          ],
+          [
+            89,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            90,
+            "YES",
+            "VOID_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      },
+      "untilSettlement": {
+        "terminal": "REFUND@101",
+        "steps": [
+          [
+            79,
+            "PRIMARY_CONFLICT",
+            "BACKUP_ACTIVE"
+          ],
+          [
+            85,
+            "YES",
+            "PENDING"
+          ],
+          [
+            89,
+            "NO",
+            "VOID_BACKUP"
+          ],
+          [
+            90,
+            "YES",
+            "VOID_NO_CHANGE"
+          ],
+          [
+            97,
+            "SETTLE",
+            "VOID"
+          ],
+          [
+            100,
+            "EXPIRY_CHECK",
+            "REFUND_ELIGIBLE"
+          ],
+          [
+            101,
+            "CLAIM",
+            "REFUND"
+          ]
+        ]
+      }
+    }
+  }
+}
